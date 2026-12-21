@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ur"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b2224">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Aref+Ruqaa:wght@400;700&family=Caveat:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=10">
+<title>QR Code</title></head>
+<body data-page="qr">
+<main>
+  <div class="qrframe">
+    <div class="deco" aria-hidden="true">
+      <svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.9 7.1.6-5.4 4.7 1.7 7.1L12 17.6 5.7 21.3l1.7-7.1L2 9.5l7.1-.6z" fill="#d4a64a" transform="scale(.7) translate(5 5)"/></svg>
+      <svg viewBox="0 0 64 40"><path d="M32 4L62 16 32 28 2 16z" fill="#111"/><path d="M14 22v10q18 10 36 0V22L32 29z" fill="#111"/><path d="M58 17v14" stroke="#d4a64a" stroke-width="2"/></svg>
+      <svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.9 7.1.6-5.4 4.7 1.7 7.1L12 17.6 5.7 21.3l1.7-7.1L2 9.5l7.1-.6z" fill="#d4a64a" transform="scale(.7) translate(5 5)"/></svg>
+    </div>
+    <div id="qrbox"></div>
+    <p class="cap">Scan karo, tohfa khulega</p>
+  </div>
+  <p class="tiny" id="urlText"></p>
+  <div class="qrbtns">
+    <button class="btn gold" id="dl">QR image save karo</button>
+    <button class="btn" id="pr">Print karo</button>
+  </div>
+</main>
+<script src="content.js?v=10"></script>
+<script src="shared.js?v=10"></script>
+<script src="qr-image.js?v=10"></script>
+<script src="https://cdn.jsdelivr.net/npm/qr-code-styling@1.5.0/lib/qr-code-styling.js"></script>
+<script>
+(function(){
+  const url = new URL('index.html', location.href).href;
+  const warn = location.protocol === 'file:';
+  $('#urlText').textContent = warn
+    ? 'Ye QR sirf tab kaam karega jab site GitHub par publish ho jaye. Published link par ye page kholo.'
+    : url;
+  if(warn) $('#urlText').classList.add('warn');
+  if(!window.QRCodeStyling){ $('#qrbox').textContent = 'QR load nahi hua. Internet check karo aur page dobara kholo.'; return; }
+
+  const opts = size => ({
+    width: size, height: size, type: 'canvas', data: url, margin: Math.round(size*.03),
+    image: QR_IMG,
+    qrOptions: { errorCorrectionLevel: 'H' },
+    imageOptions: { hideBackgroundDots: true, imageSize: 0.4, margin: 2, crossOrigin: 'anonymous' },
+    backgroundOptions: { color: '#fffaf0' },
+    dotsOptions: { type: 'square', gradient: { type: 'linear', rotation: Math.PI/4,
+      colorStops: [{ offset: 0, color: '#9b1d3f' }, { offset: 1, color: '#1a0a10' }] } },
+    cornersSquareOptions: { type: 'extra-rounded', color: '#9a6a0d' },
+    cornersDotOptions: { type: 'square', color: '#111111' }
+  });
+  /* Pehle check karo ke picture load hoti hai, warna bina picture ke bhi QR zaroor dikhe */
+  const probe = new Image();
+  probe.onload = () => new QRCodeStyling(opts(320)).append($('#qrbox'));
+  probe.onerror = () => { const o = opts(320); delete o.image; new QRCodeStyling(o).append($('#qrbox')); };
+  probe.src = QR_IMG;
+
+  function star(g, x, y, r){ g.beginPath(); for(let i=0;i<10;i++){ const a = -Math.PI/2 + i*Math.PI/5, rr = i%2 ? r*.45 : r; g.lineTo(x+Math.cos(a)*rr, y+Math.sin(a)*rr); } g.closePath(); g.fill(); }
+  function rr(g, x, y, w, h, r){ g.beginPath(); g.moveTo(x+r,y); g.arcTo(x+w,y,x+w,y+h,r); g.arcTo(x+w,y+h,x,y+h,r); g.arcTo(x,y+h,x,y,r); g.arcTo(x,y,x+w,y,r); g.closePath(); }
+  async function save(){
+    await document.fonts.ready; await document.fonts.load('700 44px Amiri');
+    const W = 1080, H = 1290, c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d');
+    g.fillStyle = '#ffffff'; g.fillRect(0,0,W,H);
+    rr(g, 12, 12, W-24, H-24, 60); g.fillStyle = '#fffaf0'; g.fill();
+    g.lineWidth = 16; g.strokeStyle = '#7a1f3a'; g.stroke();
+    rr(g, 30, 30, W-60, H-60, 48); g.lineWidth = 5; g.strokeStyle = '#d4a64a'; g.stroke();
+    g.fillStyle = '#d4a64a'; star(g, W/2-190, 105, 34); star(g, W/2+190, 105, 34);
+    g.fillStyle = '#111'; const cx = W/2;
+    g.beginPath(); g.moveTo(cx,70); g.lineTo(cx+95,105); g.lineTo(cx,140); g.lineTo(cx-95,105); g.closePath(); g.fill();
+    g.beginPath(); g.moveTo(cx-55,125); g.lineTo(cx-55,158); g.quadraticCurveTo(cx,185,cx+55,158); g.lineTo(cx+55,125); g.lineTo(cx,145); g.closePath(); g.fill();
+    g.strokeStyle = '#d4a64a'; g.lineWidth = 5; g.beginPath(); g.moveTo(cx+80,111); g.lineTo(cx+80,150); g.stroke();
+    const blob = await new QRCodeStyling(opts(900)).getRawData('png');
+    const img = await createImageBitmap(blob); g.drawImage(img, 90, 195, 900, 900);
+    g.textAlign = 'center'; g.fillStyle = '#4d0f22'; g.font = '700 48px Amiri'; g.fillText('Scan karo, tohfa khulega', W/2, 1185);
+    c.toBlob(b => { const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'shanzay-mubarak-qr.png'; a.click(); }, 'image/png');
+  }
+  $('#dl').onclick = save;
+  $('#pr').onclick = () => window.print();
+})();
+</script>
+</body></html>

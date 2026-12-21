@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="ur"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b2224">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Aref+Ruqaa:wght@400;700&family=Caveat:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=10"><link rel="stylesheet" href="3d.css?v=1"><title>Safar</title></head>
+<body data-page="safar">
+<main>
+  <h2 class="pt">Char saal ka safar</h2>
+  <p class="hint">Neeche scroll karo, diya aapke saath chalega.</p>
+  <div class="trail" id="trail">
+    <svg id="trailSvg" viewBox="0 0 360 1400" aria-hidden="true">
+      <path id="route" class="route" d="M180 40 C180 120 90 120 90 200 C90 360 270 360 270 520 C270 680 90 680 90 840 C90 1000 270 1000 270 1160 C270 1260 180 1260 180 1360"/>
+      <path id="lit" class="lit" d="M180 40 C180 120 90 120 90 200 C90 360 270 360 270 520 C270 680 90 680 90 840 C90 1000 270 1000 270 1160 C270 1260 180 1260 180 1360"/>
+      <g id="markers"></g>
+      <g id="diya">
+        <circle r="26" fill="url(#glow)"/>
+        <path d="M-12 2h24q-2 10-12 10t-12-10z" fill="#d4a64a"/>
+        <path class="flame" d="M0-16q7 8 0 16q-7-8 0-16z" fill="#ffd978"/>
+      </g>
+      <defs><radialGradient id="glow"><stop offset="0" stop-color="#ffd978" stop-opacity=".7"/><stop offset="1" stop-color="#ffd978" stop-opacity="0"/></radialGradient></defs>
+    </svg>
+    <div id="stops"></div>
+  </div>
+  <a class="btn gold go" id="next" href="khat.html">Khat padho</a>
+</main>
+<script src="content.js?v=10"></script>
+<script src="qr-image.js?v=10"></script>
+<script src="art.js?v=10"></script>
+<script src="shared.js?v=10"></script>
+<script src="3d.js?v=1"></script>
+</body></html>

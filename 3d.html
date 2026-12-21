@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ur" class="locked"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b2224">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Aref+Ruqaa:wght@400;700&family=Caveat:wght@700&display=swap" rel="stylesheet">
+<title>Mubarak Ho (3D)</title>
+<style>
+*{box-sizing:border-box;margin:0}
+html.locked,html.locked body{overflow:hidden;height:100%}
+body{background:radial-gradient(120% 80% at 50% 0%,#12403f 0%,#0b2224 60%) fixed;color:#f7efdb;font-family:'Amiri',serif;min-height:100svh}
+#stage{position:fixed;inset:0;z-index:0}
+#stage canvas{display:block;touch-action:none}
+#spacer{height:1000vh}
+.i-top,.i-hint,#scrollHint{position:fixed;left:0;right:0;text-align:center;z-index:5;pointer-events:none;transition:opacity .6s}
+.i-top{top:47%;font-style:italic;font-size:1.1rem;color:#e3d7b8;letter-spacing:.04em}
+.i-hint{bottom:calc(4.5% + env(safe-area-inset-bottom));font-size:.8rem;letter-spacing:.32em;color:#d4a64a}
+#scrollHint{bottom:calc(3.2rem + env(safe-area-inset-bottom));color:#f0d28a;font-size:1.05rem;opacity:0;animation:nudge 1.8s ease-in-out infinite}
+#scrollHint.on{opacity:1}
+@keyframes nudge{50%{transform:translateY(6px)}}
+.gone{opacity:0!important}
+.skip,.back2d{position:fixed;z-index:6;top:calc(.7rem + env(safe-area-inset-top));background:none;border:0;font:inherit;font-size:1rem;color:#bfae80;cursor:pointer;padding:.4rem .6rem;text-decoration:none;transition:opacity .5s}
+.skip{right:.8rem}.back2d{left:.8rem;font-size:.9rem}
+#flash{position:fixed;inset:0;z-index:4;pointer-events:none;opacity:0;background:radial-gradient(circle at 50% 30%,rgba(255,226,150,.8),rgba(255,226,150,0) 70%);transition:opacity .5s}
+#flash.on{opacity:1;transition:none}
+.sig{position:fixed;right:.5rem;bottom:calc(.3rem + env(safe-area-inset-bottom));z-index:7;pointer-events:none;opacity:0;transition:opacity 1.5s}
+.sig.on{opacity:1}
+.sig svg{width:64px;display:block;overflow:visible;filter:drop-shadow(0 1px 2px rgba(0,0,0,.85))}
+.sy{font-family:'Caveat',cursive;font-size:17px;fill:#e3d7b8}
+.sc{font-family:'Caveat',cursive;font-size:38px;font-weight:700}
+.sw{fill:none;stroke:#d4a64a;stroke-width:1.6;stroke-linecap:round}
+.hrt{fill:#c9808a;transform-box:fill-box;transform-origin:center;animation:beat 1.6s ease-in-out infinite}
+.spk{fill:#fff4cf;transform-box:fill-box;transform-origin:center;animation:tw 2.2s ease-in-out infinite}
+@keyframes beat{50%{scale:1.3}}@keyframes tw{50%{transform:scale(.35);opacity:.35}}
+#fallback{position:fixed;inset:auto 0 20% 0;text-align:center;z-index:9;color:#f0d28a}
+</style></head>
+<body>
+<div id="stage"></div>
+<p class="i-top" id="iTop">tumhare liye, ek chhoti si roshni</p>
+<p class="i-hint" id="iHint">KHEENCHO AUR CHHODO</p>
+<button class="skip" id="skip" type="button">chhodo</button>
+<a class="back2d" id="back2d" href="index.html">2D site</a>
+<div id="flash"></div>
+<p id="scrollHint">neeche scroll karo ↓</p>
+<p id="fallback" hidden><a style="color:inherit" href="index.html">3D chal nahi saka, 2D site kholo</a></p>
+<div class="sig" id="sig" aria-label="Your CP"><svg viewBox="0 0 124 50" aria-hidden="true">
+<defs><linearGradient id="sg" x1="0" x2="1"><stop offset="0" stop-color="#f0d28a"/><stop offset=".5" stop-color="#d4a64a"/><stop offset="1" stop-color="#fbe9b4"/></linearGradient></defs>
+<text x="2" y="27" class="sy">Your</text><text x="42" y="36" class="sc" fill="url(#sg) #d4a64a">CP</text>
+<path class="sw" d="M3 43C32 49 72 48 100 39"/>
+<path class="hrt" transform="translate(101 31) scale(.75)" d="M0 4C0-1 6-1 7 4 8-1 14-1 14 4 14 9 7 13 7 13S0 9 0 4z"/>
+<path class="spk" d="M113 6l1.8 4.2 4.2 1.8-4.2 1.8L113 18l-1.8-4.2L107 12l4.2-1.8z"/></svg></div>
+<div id="spacer"></div>
+<script src="content.js?v=11"></script>
+<script src="qr-image.js?v=11"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="world.js?v=11"></script>
+</body></html>

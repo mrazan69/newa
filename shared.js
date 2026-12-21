@@ -118,9 +118,11 @@ if(page === 'khat'){
   $('#paper').innerHTML = CONFIG.letter.map(par => `<p>${par.split(' ').map(w => `<span class="w">${w}</span>`).join(' ')}</p>`).join('') +
     `<p class="sign"><span class="w">${CONFIG.fromName}</span></p>`;
   document.querySelectorAll('.paper .w').forEach(w => words.push(w));
+  window.startKhat = () => {
   setTimeout(() => $('#cover').classList.add('open'), reduce ? 0 : 900);
   words.forEach((w, i) => setTimeout(() => w.classList.add('on'), reduce ? 0 : 2800 + i * 130));
   setTimeout(() => { const r = $('#paper').getBoundingClientRect(); burst(r.left + r.width/2, r.top + 40, 50); }, reduce ? 0 : 2800 + words.length * 130);
+  };
 }
 
 /* ---------- Dua ---------- */

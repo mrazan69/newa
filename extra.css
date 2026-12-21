@@ -1,0 +1,23 @@
+.snd{position:fixed;left:.5rem;top:calc(.5rem + env(safe-area-inset-top));z-index:60;font:inherit;font-size:.85rem;color:#f0d28a;background:#0b2224cc;border:1px solid #d4a64a;border-radius:99px;padding:.1rem .7rem}
+.m3{position:relative;aspect-ratio:2/1;transform-style:preserve-3d}
+.m3 svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.env{position:fixed;inset:0;z-index:90;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2rem;background:#0b2224;perspective:900px;transition:opacity .7s}
+.env.gone{opacity:0}
+.pack{position:relative;width:min(80vw,340px);aspect-ratio:3/2;background:#c6a96a;transform:rotateX(12deg);transform-style:preserve-3d;box-shadow:0 30px 50px #000a}
+.pack>*{position:absolute}
+.letter{inset:8% 6%;background:#f7efdb;transform:translateZ(1px);transition:transform 1.1s .8s}
+.front{inset:0;background:#e3cc95;clip-path:polygon(0 0,50% 55%,100% 0,100% 100%,0 100%);transform:translateZ(2px)}
+.flap{left:0;top:0;width:100%;height:60%;background:#d9bd80;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transform:translateZ(3px);transition:transform .9s .2s}
+.seal{left:calc(50% - 34px);top:calc(60% - 34px);width:68px;height:68px;border-radius:50%;border:3px double #f0d28a;background:#7a1530;color:#f0d28a;font:1.1rem 'Aref Ruqaa',serif;transform:translateZ(8px);cursor:pointer;transition:.4s}
+.open .seal{opacity:0;transform:translateZ(120px) rotate(50deg) scale(1.5);pointer-events:none}
+.open .flap{transform:translateZ(0) rotateX(180deg)}
+.open .letter{transform:translateY(-70%) translateZ(1px)}
+.hall{position:fixed;inset:0;perspective:600px;pointer-events:none;overflow:hidden}
+.hall i{position:absolute;left:5%;top:12%;width:90%;height:80%;border:6px solid #d4a64a;border-bottom:0;border-radius:50% 50% 0 0/40% 40% 0 0}
+.cap{position:fixed;left:calc(50% - 50px);top:70%;width:100px;height:60px;z-index:80;transform-style:preserve-3d;pointer-events:none;animation:toss 3s ease-in-out forwards}
+.cap b{position:absolute;inset:0 0 auto;height:100px;margin-top:-30px;background:#17171b;border:2px solid #d4a64a;transform:rotateX(72deg)}
+.cap i{position:absolute;left:25px;top:22px;width:50px;height:24px;background:#222228;border-radius:0 0 50% 50%}
+.cap u{position:absolute;left:8px;top:20px;width:4px;height:42px;background:#f0d28a}
+@keyframes toss{50%{transform:perspective(600px) translateY(-55vh) rotateY(540deg) rotateZ(25deg) scale(1.3)}100%{transform:perspective(600px) translateY(25vh) rotateY(1080deg);opacity:0}}
+.sky-diya{position:fixed;width:34px;height:44px;z-index:70;pointer-events:none;border-radius:40% 40% 30% 30%;background:radial-gradient(#fff4cf,#ffb84a 60%,#a85a18);box-shadow:0 0 28px 10px #ffd97888;animation:fly 6s ease-in forwards}
+@keyframes fly{to{transform:translate(50px,-110vh) scale(.3);opacity:.2}}

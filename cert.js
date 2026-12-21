@@ -50,11 +50,14 @@
     v.prepend(c); document.body.append(v);
     const [save, close] = v.querySelectorAll('button');
     close.onclick = () => v.remove();
-    save.onclick = () => c.toBlob(async b => {
-      const f = new File([b], 'Alima-' + CONFIG.herName + '.png', {type:'image/png'});
-      if (navigator.canShare && navigator.canShare({files:[f]})) { try { await navigator.share({files:[f]}); return; } catch(e) { if (e.name === 'AbortError') return; } }
-      const a = document.createElement('a'); a.href = URL.createObjectURL(f); a.download = f.name; a.click();
-    });
+    // seedha download, share menu ke baghair
+    save.onclick = () => c.toBlob(blob => {
+      const a = document.createElement('a'); a.href = URL.createObjectURL(blob);
+      a.download = 'Alima-' + CONFIG.herName + '.png';
+      document.body.append(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(a.href), 10000);
+      save.textContent = 'Download ho raha hai';
+    }, 'image/png');
     v.onpointermove = e => { c.style.animation = 'none'; c.style.transform = `rotateY(${(e.clientX/innerWidth-.5)*16}deg) rotateX(${(.5-e.clientY/innerHeight)*12}deg)`; };
     burst(innerWidth/2, innerHeight/2, 180);
   }

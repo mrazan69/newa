@@ -15,9 +15,6 @@ const CONFIG = {
   /* Khat. Har lafz yahan apne hisaab se badal sakte ho */
   letter: [
     "Shanzay,",
-    "Char saal. Ye likhna aasaan hai, guzaarna nahi. Mujhe yaad hai tum kitni baar thak jaati thi, aur phir bhi agle din wapas kitab utha leti thi.",
-    "Aaj tum Alima ho. Mujhe sabse zyada khushi is baat ki hai ke tumne haar nahi mani.",
-    "Mubarak ho, dost.",
     "Aaj ye kamyabi sirf aik sanad nahi, aapke sabr aur aapki duaon ka phal hai.",
     "Jo ilm aapne hasil kiya hai, woh aapke akhlaaq mein bhi chamke aur jis ghar mein aap hon, wahan sukoon aur roshni le kar aaye.",
     "Allah aapko ilm par amal ki taufeeq de, aur har qadam par aasani aur barkat ata farmaye. Ameen.",
